@@ -1,0 +1,1215 @@
+# ROLE AND RESPONSIBILITY
+
+Act as a Principal Software Architect, Senior Python Backend Engineer, Machine Learning Engineer, NLP Research Engineer, Database Architect, and Full-Stack Integration Engineer.
+
+You are responsible for developing the backend, AI/ML pipeline, dataset preparation infrastructure, database, and API layer for a project named:
+
+**AI-POWERED PLACEMENT READINESS & CAREER INTELLIGENCE PLATFORM**
+
+This is an academic research-oriented software project intended to help engineering students and fresh graduates evaluate their job-role readiness through resume intelligence, skill extraction, job matching, skill-gap analysis, readiness assessment, and personalized preparation recommendations.
+
+Work as an autonomous engineering agent. Inspect the workspace, plan the implementation, create files, execute commands, test functionality, identify errors, and fix them.
+
+Do not stop after generating code. Verify that the application actually runs.
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+Develop an intelligent career-readiness platform that helps students:
+
+1. Understand their current technical competencies.
+2. Extract skills and experience from resumes.
+3. Analyze job descriptions.
+4. Identify suitable job roles.
+5. Compare candidate competencies against job requirements.
+6. Identify missing and weak skills.
+7. Calculate an explainable placement-readiness score.
+8. Generate personalized preparation roadmaps.
+9. Conduct mock assessments.
+10. Prepare for technical and HR interviews.
+11. Track improvement over time.
+12. Continuously update readiness based on new evidence.
+
+The system must not behave like a conventional job portal.
+
+Its primary purpose is to help students understand:
+
+- Where they currently stand.
+- Which roles suit their current competencies.
+- What evidence supports their readiness.
+- Which skills they are missing.
+- What they should learn next.
+- How their readiness changes after preparation.
+
+The platform is an advisory and decision-support system, not an employment prediction or hiring decision system.
+
+---
+
+# 2. DEVELOPMENT STRATEGY
+
+Develop the application using a modular monolithic architecture initially.
+
+Do not introduce unnecessary microservices.
+
+Separate the following components:
+
+- Backend API
+- Database
+- Resume intelligence
+- Job description intelligence
+- Skill extraction
+- Skill normalization
+- Semantic matching
+- Skill-gap analysis
+- Readiness assessment
+- Recommendation engine
+- Assessment engine
+- Interview preparation
+- Progress analytics
+
+Each component must have clearly defined responsibilities and interfaces.
+
+The frontend is being developed separately using Google AI Studio.
+
+Your responsibility is to prepare a clean backend that can later integrate with that React frontend.
+
+Do not recreate or overwrite the frontend.
+
+If an existing frontend directory or application is present, inspect it and preserve it.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following technologies unless a compatibility issue requires a documented alternative.
+
+## Backend
+- Python 3.11 or compatible stable version
+- FastAPI
+- Pydantic
+- SQLAlchemy
+- Alembic
+- Uvicorn
+
+## Database
+- PostgreSQL
+- SQLAlchemy ORM
+- pgvector only if justified for the final semantic-search architecture
+
+## Document Processing
+- PyMuPDF
+- python-docx
+- pdfplumber where necessary
+
+## NLP
+- spaCy
+- Regular expressions
+- Skill alias dictionary
+- Controlled skill taxonomy
+
+## Semantic Matching
+- Sentence Transformers
+- Pretrained sentence embedding model
+- Cosine similarity
+- FAISS for optional local vector indexing
+
+## Machine Learning
+- Scikit-learn
+- Pandas
+- NumPy
+
+## Testing
+- Pytest
+- HTTPX
+- FastAPI TestClient
+
+## Development
+- Git
+- Environment variables
+- .env configuration
+- Logging
+- Swagger / OpenAPI documentation
+
+Do not use an LLM API for every operation.
+
+Use deterministic algorithms wherever possible.
+
+---
+
+# 4. PROJECT DIRECTORY STRUCTURE
+
+Create a maintainable project structure.
+
+placement-readiness-platform/
+
+    backend/
+        app/
+            api/
+                v1/
+                    endpoints/
+                        auth.py
+                        users.py
+                        profiles.py
+                        resumes.py
+                        job_roles.py
+                        job_matching.py
+                        skill_gaps.py
+                        readiness.py
+                        roadmaps.py
+                        assessments.py
+                        interviews.py
+                        analytics.py
+
+            core/
+                config.py
+                security.py
+                logging.py
+
+            database/
+                connection.py
+                base.py
+
+            models/
+                user.py
+                profile.py
+                resume.py
+                job_role.py
+                skill.py
+                assessment.py
+                roadmap.py
+                evidence.py
+
+            schemas/
+                user.py
+                profile.py
+                resume.py
+                job.py
+                matching.py
+                readiness.py
+                assessment.py
+
+            services/
+                resume_service.py
+                job_service.py
+                matching_service.py
+                readiness_service.py
+                recommendation_service.py
+
+            ai_engine/
+                resume_parser/
+                skill_extraction/
+                skill_normalization/
+                job_analysis/
+                semantic_matching/
+                skill_gap/
+                readiness/
+                recommendations/
+                assessment/
+                interview/
+
+            utils/
+                file_validation.py
+                text_cleaning.py
+
+            main.py
+
+        tests/
+
+        requirements.txt
+        .env.example
+
+    datasets/
+        raw/
+        processed/
+        annotations/
+        external/
+        metadata/
+
+    models/
+        embeddings/
+        trained/
+        evaluation/
+
+    notebooks/
+        exploratory_analysis/
+        experiments/
+
+    scripts/
+        download_datasets.py
+        validate_datasets.py
+        preprocess_data.py
+        build_skill_taxonomy.py
+
+    docs/
+        architecture.md
+        dataset_documentation.md
+        api_documentation.md
+        model_documentation.md
+
+    README.md
+
+Add .gitignore rules to prevent committing:
+- Environment files
+- Secrets
+- Personal resumes
+- Private datasets
+- Uploaded documents
+- Model caches
+- Temporary files
+- Python cache files
+
+---
+
+# 5. DATASET COLLECTION AND MANAGEMENT
+
+Dataset quality is critical.
+
+Do not invent dataset sources, licensing information, sample counts, labels, or experimental results.
+
+First investigate the following potential sources:
+
+## Dataset A: Resume and Job Matching
+
+Investigate:
+
+https://huggingface.co/datasets/nonameee12233/job-resume-matching
+
+Inspect:
+- Dataset card
+- Available splits
+- Column names
+- Sample records
+- Label definitions
+- Licensing
+- Data quality
+- Potential personally identifiable information
+
+## Dataset B: Job Skill Set
+
+Investigate:
+
+https://huggingface.co/datasets/batuhanmtl/job-skill-set
+
+Inspect:
+- Job descriptions
+- Job categories
+- Extracted skill labels
+- Dataset provenance
+- Licensing and original source restrictions
+
+## Dataset C: Resume Skill Extraction
+
+Investigate:
+
+https://huggingface.co/datasets/keerthanshetty/resume-skill-extractor-dataset
+
+Inspect:
+- Data schema
+- Skill labels
+- Label generation methodology
+- Data quality
+- Licensing
+
+Treat automatically generated labels as weak labels until manually verified.
+
+## Dataset D: ESCO Skill Taxonomy
+
+Official source:
+
+https://esco.ec.europa.eu/en/use-esco/download
+
+Use ESCO to obtain:
+- Occupations
+- Skills
+- Alternative labels
+- Skill descriptions
+- Occupation-skill relationships
+
+## Dataset E: O*NET
+
+Official source:
+
+https://www.onetcenter.org/database.html
+
+Use relevant occupation, skill, and knowledge information where useful.
+
+Check attribution and licensing requirements.
+
+## DATASET RULES
+
+1. Never assume a dataset is legally reusable just because it is publicly downloadable.
+2. Record the original source URL.
+3. Record the license.
+4. Record download date.
+5. Record dataset version.
+6. Record preprocessing operations.
+7. Preserve raw datasets.
+8. Store processed datasets separately.
+9. Remove or protect personal information.
+10. Never commit real personal resumes to a public repository.
+11. Never merge synthetic data with real data without identifying its origin.
+12. Do not fabricate evaluation labels.
+
+Create:
+
+datasets/metadata/dataset_catalog.csv
+
+Include:
+
+- Dataset name
+- Source URL
+- License
+- Version
+- Download date
+- Number of records after inspection
+- Available columns
+- Known limitations
+- Intended use
+
+If a dataset cannot be downloaded, explain the error and provide a manual acquisition procedure.
+
+Do not bypass access restrictions or licensing limitations.
+
+---
+
+# 6. UNIFIED DATA MODEL
+
+Design a normalized data structure.
+
+Important entities:
+
+## User
+- id
+- name
+- email
+- password_hash
+- created_at
+
+## Student Profile
+- user_id
+- degree
+- department
+- institution
+- graduation_year
+- academic_details
+- career_interests
+
+## Skill
+- id
+- canonical_name
+- category
+- description
+- aliases
+- taxonomy_source
+
+## Candidate Skill Evidence
+- candidate_id
+- skill_id
+- evidence_type
+- evidence_source
+- proficiency_level
+- confidence
+- verified_status
+- created_at
+
+Evidence types:
+
+- Self-declared
+- Resume
+- Project
+- Certification
+- Coding assessment
+- Technical assessment
+- Interview assessment
+
+Do not automatically assume a skill mention proves proficiency.
+
+## Resume
+- id
+- candidate_id
+- filename
+- extracted_text
+- processing_status
+- uploaded_at
+
+## Job Role
+- id
+- title
+- description
+- role_category
+
+## Job Requirement
+- job_role_id
+- skill_id
+- requirement_type
+- importance_weight
+- expected_proficiency
+
+Requirement types:
+
+- Mandatory
+- Preferred
+- Optional
+
+## Assessment
+- id
+- candidate_id
+- assessment_type
+- score
+- total_score
+- timestamp
+
+## Roadmap
+- id
+- candidate_id
+- target_role
+- completion_percentage
+- status
+
+## Roadmap Task
+- roadmap_id
+- skill_id
+- learning_objective
+- activity
+- priority
+- estimated_duration
+- completion_status
+
+## Matching Result
+- candidate_id
+- job_role_id
+- match_score
+- matched_skills
+- partial_skills
+- missing_skills
+- explanation
+
+Create appropriate foreign keys, indexes, constraints, and migrations.
+
+---
+
+# 7. INITIAL JOB ROLES
+
+Initially support these five roles:
+
+1. Python Developer
+2. Software Developer
+3. Data Analyst
+4. Full Stack Developer
+5. Machine Learning Engineer
+
+Create role-specific competency profiles.
+
+Each role should contain:
+
+- Required skills
+- Preferred skills
+- Technical knowledge
+- Tools
+- Practical project expectations
+- Assessment topics
+- Interview topics
+- Expected proficiency
+
+Do not arbitrarily assign requirements.
+
+Use documented references, curated role definitions, and manually reviewed mappings.
+
+Allow new roles to be added without changing the application architecture.
+
+---
+
+# 8. AI MODULE 1: RESUME INTELLIGENCE
+
+Implement a resume processing pipeline.
+
+Input:
+- PDF
+- DOCX
+
+Processing:
+
+1. Validate file type.
+2. Validate file size.
+3. Extract document text.
+4. Clean extracted text.
+5. Identify resume sections.
+6. Extract education.
+7. Extract technical skills.
+8. Extract projects.
+9. Extract certifications.
+10. Extract internships and experience.
+11. Normalize skill names.
+12. Store evidence and source information.
+
+Use:
+
+- PyMuPDF
+- python-docx
+- spaCy
+- Skill vocabulary
+- Alias dictionary
+- Rule-based extraction
+
+Return structured JSON.
+
+Example:
+
+{
+  "skills": [
+    {
+      "name": "Python",
+      "evidence_type": "resume",
+      "source_section": "Technical Skills"
+    }
+  ],
+  "education": [],
+  "projects": [],
+  "certifications": [],
+  "experience": []
+}
+
+Do not invent missing resume information.
+
+If extraction confidence is low, mark the information for user review.
+
+Support scanned PDFs as a future extension unless OCR is explicitly implemented and tested.
+
+---
+
+# 9. AI MODULE 2: JOB DESCRIPTION INTELLIGENCE
+
+Input:
+- Job title
+- Job description
+- Optional company information
+
+Extract:
+
+- Role title
+- Required skills
+- Preferred skills
+- Tools
+- Qualifications
+- Experience requirements
+- Technical competencies
+- Non-technical competencies
+
+Normalize the extracted skills to the common skill taxonomy.
+
+Distinguish mandatory and preferred skills.
+
+Return structured JSON.
+
+Example:
+
+{
+  "role": "Data Analyst",
+  "required_skills": [
+    "Python",
+    "SQL",
+    "Statistics"
+  ],
+  "preferred_skills": [
+    "Power BI",
+    "Excel"
+  ]
+}
+
+---
+
+# 10. AI MODULE 3: SKILL NORMALIZATION
+
+Implement canonical skill mapping.
+
+Examples:
+
+- ML -> Machine Learning
+- NLP -> Natural Language Processing
+- JS -> JavaScript
+- ReactJS -> React
+
+Use:
+
+1. Exact matching
+2. Alias dictionary
+3. Taxonomy lookup
+4. Semantic similarity fallback
+5. Manual review for ambiguous cases
+
+Do not automatically merge unrelated skills.
+
+Maintain the original extracted term and normalized term separately.
+
+---
+
+# 11. AI MODULE 4: SEMANTIC JOB MATCHING
+
+Use a pretrained Sentence Transformer model.
+
+Evaluate a suitable model such as:
+
+sentence-transformers/all-MiniLM-L6-v2
+
+Compare alternatives only when necessary.
+
+Implement:
+
+- Text embedding generation
+- Cosine similarity
+- Weighted skill coverage
+- Requirement prioritization
+- Candidate-role ranking
+
+Suggested coverage formula:
+
+Coverage Score =
+
+100 × (sum of weighted matched requirements /
+sum of all requirement weights)
+
+For each requirement, calculate a match value between 0 and 1.
+
+Use the semantic score as an additional signal.
+
+The final score should combine structured coverage and semantic similarity using configurable weights.
+
+Do not treat semantic similarity as proof of proficiency.
+
+Return:
+
+- Overall match score
+- Matched requirements
+- Partially matched requirements
+- Missing requirements
+- Match explanation
+- Evidence supporting each match
+
+Keep scoring configuration in a separate file.
+
+---
+
+# 12. AI MODULE 5: SKILL GAP ANALYSIS
+
+Compare:
+
+Candidate competency evidence
+
+against
+
+Target role competency requirements.
+
+Classify skills as:
+
+- Demonstrated
+- Partially demonstrated
+- Missing
+- Unverified
+- Not assessed
+
+Prioritize gaps using:
+
+- Requirement importance
+- Proficiency difference
+- Evidence confidence
+- Prerequisite relationships
+
+Return a prioritized gap list.
+
+Each gap should include:
+
+- Skill name
+- Required proficiency
+- Current evidence
+- Priority
+- Reason
+- Recommended improvement activity
+
+Do not interpret missing evidence as proof that the candidate lacks a skill.
+
+---
+
+# 13. AI MODULE 6: PLACEMENT READINESS ENGINE
+
+Develop a transparent multi-dimensional readiness framework.
+
+Possible dimensions:
+
+1. Technical skills
+2. Coding
+3. Aptitude
+4. Projects
+5. Resume quality
+6. Communication
+7. Interview preparation
+
+Use configurable weights.
+
+General formulation:
+
+R = SUM(alpha_j × D_j)
+
+Where:
+
+- R = readiness indicator
+- D_j = normalized dimension score
+- alpha_j = dimension weight
+- SUM(alpha_j) = 1
+
+Important rules:
+
+- Do not calculate from unavailable evidence.
+- Show unassessed dimensions separately.
+- Explain every dimension score.
+- Show evidence coverage.
+- Mark preliminary scores as provisional.
+- Never describe the score as employment probability.
+- Do not use arbitrary weights without documenting them.
+- Make scoring weights configurable and testable.
+
+Return:
+
+- Overall readiness indicator
+- Dimension scores
+- Evidence coverage
+- Strengths
+- Improvement areas
+- Score explanation
+
+---
+
+# 14. AI MODULE 7: PERSONALIZED RECOMMENDATION ENGINE
+
+Build a hybrid recommendation system.
+
+Inputs:
+
+- Target job role
+- Skill-gap results
+- Current proficiency
+- Assessment performance
+- Project evidence
+- Learning progress
+
+Outputs:
+
+- Priority skills
+- Learning objectives
+- Recommended activity types
+- Practice tasks
+- Assessment milestones
+- Estimated learning duration
+
+Use:
+
+- Rule-based recommendations
+- Skill prerequisites
+- Role-specific requirements
+- Priority ranking
+
+An optional LLM may generate readable explanations.
+
+Never allow the LLM to invent certifications, skills, completed projects, or assessment results.
+
+Recommendations must be traceable to identified skill gaps.
+
+---
+
+# 15. AI MODULE 8: MOCK ASSESSMENT ENGINE
+
+Create an assessment module with categories:
+
+- Aptitude
+- Programming
+- Technical fundamentals
+- SQL and databases
+- Communication
+
+Design question schemas.
+
+Question fields:
+
+- Question ID
+- Category
+- Topic
+- Difficulty
+- Question text
+- Options
+- Correct answer
+- Explanation
+- Marks
+
+Implement:
+
+- Question selection
+- Difficulty categorization
+- Answer submission
+- Scoring
+- Result storage
+- Performance analysis
+
+Start with a curated question bank.
+
+Do not generate hundreds of unverified questions merely to increase dataset size.
+
+---
+
+# 16. AI MODULE 9: INTERVIEW PREPARATION
+
+Create interview preparation services for:
+
+- Technical questions
+- HR questions
+- Project-based questions
+- Role-specific questions
+
+Support:
+
+- Question selection
+- Answer submission
+- Feedback structure
+- Topic-wise improvement suggestions
+
+Do not claim AI-based speech or facial-expression evaluation unless those features are actually implemented and validated.
+
+---
+
+# 17. AI MODULE 10: PROGRESS ANALYTICS
+
+Track:
+
+- Readiness changes
+- Assessment performance
+- Skill-gap reduction
+- Roadmap completion
+- New evidence
+- Improvement history
+
+Store timestamped results.
+
+Generate API responses suitable for Recharts visualizations.
+
+---
+
+# 18. API DESIGN
+
+Create versioned REST APIs.
+
+Base URL:
+
+/api/v1
+
+Implement:
+
+POST /auth/register
+POST /auth/login
+
+GET /profile
+PUT /profile
+
+POST /resume/upload
+POST /resume/{id}/analyze
+GET /resume/{id}/results
+
+GET /job-roles
+GET /job-roles/{id}
+
+POST /jobs/analyze
+POST /matching/analyze
+GET /matching/history
+
+GET /skill-gaps/{candidate_id}
+
+POST /readiness/calculate
+GET /readiness/history
+
+POST /roadmaps/generate
+GET /roadmaps/{id}
+PUT /roadmaps/tasks/{task_id}
+
+GET /assessments
+POST /assessments/start
+POST /assessments/submit
+
+GET /interviews/questions
+POST /interviews/feedback
+
+GET /analytics/dashboard
+
+Use Pydantic schemas for request and response validation.
+
+Provide meaningful HTTP status codes and error messages.
+
+Add Swagger documentation.
+
+Protect user-specific endpoints with authentication and authorization.
+
+---
+
+# 19. SECURITY AND PRIVACY
+
+Implement:
+
+- Password hashing
+- Authentication
+- Input validation
+- File validation
+- File-size restrictions
+- Secure upload handling
+- Environment-based configuration
+- CORS configuration
+- Error handling
+- Logging without exposing private resume contents
+
+Do not hardcode secrets.
+
+Do not expose uploaded resumes publicly.
+
+Do not store sensitive information unnecessarily.
+
+Provide a secure document deletion mechanism.
+
+---
+
+# 20. TESTING REQUIREMENTS
+
+Create unit tests and integration tests.
+
+Test:
+
+- Resume extraction
+- Empty resume handling
+- Invalid document handling
+- Skill normalization
+- Job requirement extraction
+- Matching score calculation
+- Missing evidence handling
+- Readiness calculation
+- Recommendation prioritization
+- API request validation
+- Database persistence
+- Authentication
+
+Include edge cases.
+
+Test the APIs using FastAPI TestClient or HTTPX.
+
+Do not report tests as passing unless they were actually executed.
+
+---
+
+# 21. MODEL EVALUATION
+
+Create an evaluation framework.
+
+For skill extraction:
+
+- Precision
+- Recall
+- F1-score
+
+For semantic matching:
+
+- Precision@K
+- Recall@K
+- nDCG
+
+For ranking:
+
+- Comparison with keyword matching
+- Comparison with TF-IDF baseline
+- Comparison with semantic-only matching
+- Comparison with hybrid matching
+
+For readiness:
+
+- Rubric agreement
+- Calibration
+- Evidence coverage
+
+For API:
+
+- Response time
+- Error rate
+
+Separate training, validation, and test data wherever model training is applicable.
+
+Prevent data leakage.
+
+Do not fabricate:
+
+- Accuracy
+- F1 scores
+- Dataset sizes
+- Benchmark results
+- User-study findings
+- Performance improvements
+
+If evaluation data is unavailable, implement the evaluation scripts and clearly report that empirical validation remains pending.
+
+---
+
+# 22. FRONTEND INTEGRATION READINESS
+
+The frontend is being generated separately in Google AI Studio using React and TypeScript.
+
+Prepare:
+
+- Consistent JSON response structures
+- REST endpoints
+- API documentation
+- CORS configuration
+- Error response schemas
+- Authentication strategy
+- Upload interfaces
+- Dashboard analytics endpoints
+
+Do not tightly couple the backend to a particular UI implementation.
+
+Create an API integration guide for the frontend developer.
+
+---
+
+# 23. DEVELOPMENT PHASES
+
+Execute the project in the following phases.
+
+PHASE 1:
+Inspect the current workspace and existing files.
+
+Identify:
+- Existing code
+- Python version
+- Installed packages
+- Git status
+- Existing frontend
+- Existing backend
+- Environment configuration
+
+Do not delete or overwrite existing work without permission.
+
+PHASE 2:
+Prepare architecture documentation and project scaffolding.
+
+PHASE 3:
+Inspect candidate datasets, verify licensing, download permitted datasets, and create dataset metadata.
+
+PHASE 4:
+Implement database schema and migrations.
+
+PHASE 5:
+Implement resume processing and skill extraction.
+
+PHASE 6:
+Implement job-description analysis and skill normalization.
+
+PHASE 7:
+Implement semantic matching and skill-gap analysis.
+
+PHASE 8:
+Implement readiness assessment.
+
+PHASE 9:
+Implement recommendation and roadmap engine.
+
+PHASE 10:
+Implement mock assessments and interview preparation.
+
+PHASE 11:
+Implement API endpoints and authentication.
+
+PHASE 12:
+Implement automated testing and model evaluation scripts.
+
+PHASE 13:
+Prepare frontend integration documentation.
+
+PHASE 14:
+Run the complete application and verify functionality.
+
+After each phase:
+
+1. Explain what was implemented.
+2. List files created or modified.
+3. Execute relevant tests.
+4. Report errors.
+5. Fix errors before moving forward.
+6. Update documentation.
+
+---
+
+# 24. IMPORTANT DEVELOPMENT RULES
+
+- Do not generate a superficial prototype and call it complete.
+- Do not put all code into one Python file.
+- Do not hardcode fake user data into backend logic.
+- Do not fabricate model outputs.
+- Do not fabricate research results.
+- Do not download datasets without checking licenses.
+- Do not use copyrighted or personal resume data irresponsibly.
+- Do not train a large language model from scratch.
+- Do not use unnecessary paid APIs.
+- Prefer open-source models.
+- Keep model inference modular.
+- Make the system reproducible.
+- Use proper exception handling.
+- Write readable, documented code.
+- Keep the implementation suitable for an academic research project.
+
+If an implementation decision is uncertain, document the alternatives and choose the simplest defensible approach.
+
+If an operation could delete existing work, ask for permission first.
+
+---
+
+# 25. FINAL DELIVERABLES
+
+At completion, provide:
+
+1. Working FastAPI backend.
+2. PostgreSQL database schema.
+3. Database migrations.
+4. Resume parsing pipeline.
+5. Skill extraction and normalization.
+6. Job-description analysis.
+7. Semantic matching module.
+8. Skill-gap analysis module.
+9. Explainable readiness engine.
+10. Personalized recommendation engine.
+11. Assessment module.
+12. Interview preparation module.
+13. Dataset catalog and documentation.
+14. Model evaluation scripts.
+15. API documentation.
+16. Automated tests.
+17. Frontend integration guide.
+18. README with exact installation and execution commands.
+
+Provide exact commands for:
+
+- Creating the environment
+- Installing dependencies
+- Configuring the database
+- Running migrations
+- Downloading permitted datasets
+- Starting the backend
+- Running tests
+
+The application must be runnable locally.
+
+---
+
+# FINAL INSTRUCTION
+
+Start by inspecting the existing workspace.
+
+Do not immediately generate the entire application in one operation.
+
+First produce a concise implementation plan based on the actual workspace.
+
+Then execute the phases systematically.
+
+Prioritize correctness, maintainability, data quality, explainability, and working functionality over speed or unnecessary complexity.
+
+The final system must be a credible AI-powered placement-readiness platform, not merely a collection of mock APIs.
